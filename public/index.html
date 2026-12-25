@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsureEasy - Get a Quote</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #16202a; }
+  main { max-width: 480px; margin: 48px auto; background: #fff; padding: 28px;
+         border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+  h1 { margin-top: 0; font-size: 1.5rem; }
+  label { display: block; margin: 14px 0 4px; font-weight: 600; font-size: .9rem; }
+  input, select { width: 100%; padding: 10px; box-sizing: border-box;
+                  border: 1px solid #c9d2da; border-radius: 8px; }
+  button { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px;
+           background: #0b6e4f; color: #fff; font-size: 1rem; cursor: pointer; }
+  #result { margin-top: 20px; padding: 14px; border-radius: 8px; background: #eef7f2; display: none; }
+  #error { margin-top: 20px; padding: 14px; border-radius: 8px; background: #fdeeee; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>InsureEasy</h1>
+  <p>Answer four questions and get an instant indicative premium.</p>
+  <form id="quote-form">
+    <label for="plan">Plan</label>
+    <select id="plan" required>
+      <option value="health">Health Cover</option>
+      <option value="life">Term Life</option>
+      <option value="motor">Motor Cover</option>
+    </select>
+    <label for="age">Your age</label>
+    <input id="age" type="number" min="18" max="75" value="30" required>
+    <label for="coverage">Coverage amount (INR)</label>
+    <input id="coverage" type="number" min="50000" step="50000" value="1000000" required>
+    <label for="termYears">Term (years)</label>
+    <input id="termYears" type="number" min="1" max="40" value="20" required>
+    <label><input id="smoker" type="checkbox" style="width:auto"> I smoke</label>
+    <button type="submit">Calculate my premium</button>
+  </form>
+  <div id="result" role="status"></div>
+  <div id="error" role="alert"></div>
+</main>
+<script>
+  const form = document.getElementById('quote-form');
+  const result = document.getElementById('result');
+  const errorBox = document.getElementById('error');
+  const inr = (n) => 'Rs. ' + n.toLocaleString('en-IN');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    result.style.display = 'none';
+    errorBox.style.display = 'none';
+    const payload = {
+      plan: document.getElementById('plan').value,
+      age: Number(document.getElementById('age').value),
+      coverage: Number(document.getElementById('coverage').value),
+      termYears: Number(document.getElementById('termYears').value),
+      smoker: document.getElementById('smoker').checked,
+    };
+    try {
+      const response = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Something went wrong');
+      result.innerHTML =
+        '<strong>' + data.planLabel + '</strong><br>' +
+        'Annual premium: <strong>' + inr(data.annualPremium) + '</strong><br>' +
+        'Monthly equivalent: ' + inr(data.monthlyPremium) + '<br>' +
+        '<small>' + data.note + '</small>';
+      result.style.display = 'block';
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
