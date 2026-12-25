@@ -8,6 +8,12 @@ Ansible deployment**, with Kubernetes manifests as an alternative runtime.
 The app itself is intentionally tiny (plain Node.js, zero dependencies) so the
 focus stays on the pipeline around it, not on framework boilerplate.
 
+## Screenshots
+
+![InsureEasy quote form running locally](docs/screenshots/quote-app.png)
+
+*InsureEasy quote form running locally.*
+
 ## Architecture
 
 ```mermaid
