@@ -14,6 +14,18 @@ focus stays on the pipeline around it, not on framework boilerplate.
 
 *InsureEasy quote form running locally.*
 
+![Quote result from the live local API: Health Cover premium calculated](docs/screenshots/quote-result.png)
+
+*Quote result from the live local API: Health Cover premium calculated.*
+
+![Application and deployment architecture](docs/screenshots/architecture.png)
+
+*Application and deployment architecture.*
+
+![Delivery pipeline with tests, SonarQube, Docker and deployment](docs/screenshots/pipeline-stages.png)
+
+*Delivery pipeline with tests, SonarQube, Docker and deployment.*
+
 ## Architecture
 
 ```mermaid
