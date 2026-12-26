@@ -8,12 +8,21 @@
 
   vars:
     image_name: "docker.io/aniruddham817/insureeasy"
-    image_tag: "latest"
+    # image_tag has no default on purpose: pass an immutable CI tag,
+    # e.g. -e image_tag=42 (the Jenkinsfile already does this).
     container_name: "insureeasy"
     host_port: 3000
     container_port: 3000
 
   tasks:
+    - name: Require an explicit immutable image tag
+      ansible.builtin.assert:
+        that:
+          - image_tag is defined
+          - image_tag | string | length > 0
+          - image_tag != "latest"
+        fail_msg: "Pass an immutable tag, e.g. -e image_tag=42 (never 'latest')."
+
     - name: Install Docker (Debian/Ubuntu)
       ansible.builtin.apt:
         name: docker.io

@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: insureeasy
-          image: docker.io/aniruddham817/insureeasy:latest
+          image: docker.io/aniruddham817/insureeasy:1.0.0  # CI replaces this with an immutable build tag
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
